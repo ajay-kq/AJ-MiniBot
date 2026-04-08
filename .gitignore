@@ -1,6 +1,6 @@
 node_modules/
 dist/
-build/
+# build/ is now allowed so icon.png can be pushed
 .env
 .DS_Store
 *.log
@@ -11,3 +11,5 @@ workspace/
 # Backup icons
 aj_minibot_icon_*.png
 ai_console_ui_mockup_*.png
+dist/builder-debug.yml
+dist/builder-effective-config.yaml
