@@ -1,0 +1,63 @@
+{
+  "name": "api-chatbot",
+  "version": "1.0.0",
+  "description": "AJ-Minibot: A premium AI Agent console integrating ChatGPT and Claude with local system capabilities.",
+  "author": {
+    "name": "Ajai",
+    "email": "ajai@example.com"
+  },
+  "homepage": "https://github.com/ajai/aj-minibot",
+  "main": "main.js",
+  "scripts": {
+    "start": "concurrently \"npm run dev --prefix frontend\" \"npm run server --prefix backend\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "npm run build --prefix frontend",
+    "dist": "npm run build && electron-builder",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:linux": "npm run build && electron-builder --linux"
+  },
+  "build": {
+    "appId": "com.aj.minibot",
+    "productName": "AJ-Minibot",
+    "directories": {
+      "output": "dist"
+    },
+    "icon": "build/icon.png",
+    "files": [
+      "main.js",
+      "frontend/dist/**/*",
+      "backend/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "linux": {
+      "target": [
+        "deb",
+        "AppImage"
+      ],
+      "category": "Utility"
+    }
+  },
+  "keywords": [],
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "electron": "^41.2.0",
+    "electron-builder": "^26.8.1",
+    "wait-on": "^9.0.4"
+  }
+}

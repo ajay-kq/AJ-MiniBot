@@ -1,0 +1,43 @@
+name: Build/Release AJ-Minibot
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+
+    steps:
+      - name: Check out git repository
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: |
+          npm install
+          npm install --prefix frontend
+          npm install --prefix backend
+
+      - name: Build JS
+        run: |
+          npm run build
+
+      - name: Build/Release Electron App
+        uses: samuelmeuli/action-electron-builder@v1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          release: ${{ startsWith(github.ref, 'refs/tags/v') }}
+          # On Windows, we build for Windows. On Ubuntu, we build for Linux (deb/AppImage).
+          args: |
+            ${{ matrix.os == 'windows-latest' && '--win' || '--linux' }}
